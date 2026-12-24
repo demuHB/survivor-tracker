@@ -28,7 +28,7 @@ export function Home() {
   }, [index, watched, ratings])
 
   const shown = seasons
-    .filter(s => !q || `${s.season} ${s.name} ${s.location} ${s.country}`.toLowerCase().includes(q.toLowerCase()))
+    .filter(s => !q || `${s.season} ${shortName(s.name, s.season)} ${s.location} ${s.country}`.toLowerCase().includes(q.toLowerCase()))
     .filter(s => filter === 'all' || (filter === 'started' && s.w > 0 && s.w < s.total) || (filter === 'done' && s.w >= s.total) || (filter === 'new' && s.w === 0))
     .sort((a, b) => (desc ? b.season - a.season : a.season - b.season))
 
@@ -63,7 +63,7 @@ export function Home() {
               <Link key={s.season} to={`/season/${s.season}`} className="glass group flex min-w-64 items-center gap-4 p-4 sm:min-w-72 transition hover:border-ember/50">
                 <span className="font-display text-4xl text-gradient">{s.season}</span>
                 <div className="min-w-0 flex-1">
-                  <div className="truncate font-semibold">{shortName(s.name)}</div>
+                  <div className="font-semibold leading-tight">{shortName(s.name, s.season)}</div>
                   <div className="text-xs text-stone-400">Nächste: Folge {s.horizon + 1} von {s.total}</div>
                   <Progress value={s.w / s.total} />
                 </div>
@@ -116,7 +116,7 @@ export function Home() {
                     {s.w >= s.total && <span className="chip absolute left-3 top-3 bg-jungle text-stone-950">✓ Gesehen</span>}
                   </div>
                   <div className="space-y-2 p-4">
-                    <div className="font-semibold leading-tight">{shortName(s.name)}</div>
+                    <div className="font-semibold leading-tight">{shortName(s.name, s.season)}</div>
                     <div className="flex items-center gap-1 text-xs text-stone-400"><MapPin size={12} /> {s.location} · {s.premiered?.slice(0, 4)}</div>
                     <div className="flex items-center justify-between text-xs text-stone-400">
                       <span>{s.w}/{s.total} Folgen</span>

@@ -5,7 +5,7 @@ import {
   ArrowLeft, Calendar, Check, CheckCheck, ChevronRight, Clock, ExternalLink, Eye, Gavel, Gem, Link2, Lock, MapPin,
   Heart, MessageSquare, NotebookPen, Shield, Trophy, Skull, Sparkles, Star, Users,
 } from 'lucide-react'
-import { formatDate, isReunion, shortName, useSeason } from '../lib/data'
+import { altNames, formatDate, isReunion, mainName, useSeason } from '../lib/data'
 import { computeStateAt } from '../lib/spoilerState'
 import { epKey, horizonOf, useUserStore } from '../store/useUserStore'
 import { RatingInput, ScoreBadge } from '../components/RatingInput'
@@ -78,7 +78,10 @@ function SeasonView({ season }: { season: SeasonData }) {
           <div className="flex flex-wrap items-end gap-4">
             <span className="font-display text-7xl leading-none text-gradient sm:text-8xl">{n}</span>
             <div className="pb-2">
-              <h1 className="font-display text-4xl tracking-wide md:text-5xl">{shortName(season.name)}</h1>
+              <h1 className="font-display text-4xl tracking-wide md:text-5xl">
+                {mainName(season.name)}
+                {altNames(n, season.name).map(a => <span key={a} className="text-stone-400"> / {a}</span>)}
+              </h1>
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-stone-300">
                 <span className="flex items-center gap-1"><MapPin size={14} /> {season.location}</span>
                 <span className="flex items-center gap-1"><Calendar size={14} /> {formatDate(season.premiered)}</span>

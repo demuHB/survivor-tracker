@@ -68,7 +68,7 @@ function TopEpisodes({ index }: { index: SeasonIndexEntry[] }) {
         <select value={seasonFilter ?? ''} onChange={e => setParams(p => { if (e.target.value) p.set('season', e.target.value); else p.delete('season'); return p })}
           className="w-full rounded-xl border border-white/10 bg-stone-900 px-3 py-2 text-sm outline-none sm:w-auto">
           <option value="">Alle Staffeln</option>
-          {ratedSeasons.map(s => <option key={s} value={s}>Staffel {s} – {shortName(byNum.get(s)?.name ?? '')}</option>)}
+          {ratedSeasons.map(s => <option key={s} value={s}>Staffel {s} – {shortName(byNum.get(s)?.name ?? '', s)}</option>)}
         </select>
         <div className="flex rounded-xl border border-white/10 bg-white/5 p-1 text-sm">
           {([['best', 'Beste'], ['worst', 'Schlechteste'], ['recent', 'Neueste']] as const).map(([k, l]) => (
@@ -84,7 +84,7 @@ function TopEpisodes({ index }: { index: SeasonIndexEntry[] }) {
               <span className={`w-10 shrink-0 text-center font-display text-3xl ${sort === 'best' ? medal(i) : 'text-stone-600'}`}>{i + 1}</span>
               <ScoreBadge score={x.r.score} size="lg" />
               <div className="min-w-0 flex-1">
-                <div className="text-xs font-semibold uppercase tracking-wider text-ember">S{x.s} · {x.ep?.label ?? `Folge ${x.e}`} · {shortName(x.season!.name)}</div>
+                <div className="text-xs font-semibold uppercase tracking-wider text-ember">S{x.s} · {x.ep?.label ?? `Folge ${x.e}`} · {shortName(x.season!.name, x.s)}</div>
                 <div className="font-display text-2xl leading-tight tracking-wide">{x.ep?.title}</div>
                 {x.r.text && <p className="mt-1 line-clamp-3 whitespace-pre-line text-sm text-stone-400">„{x.r.text}“</p>}
               </div>
@@ -115,7 +115,7 @@ function SeasonAverages({ index }: { index: SeasonIndexEntry[] }) {
           {rows.map((r, i) => (
             <tr key={r.s.season} className="border-t border-white/5 hover:bg-white/[0.03]">
               <td className={`p-3 font-display text-2xl ${medal(i)}`}>{i + 1}</td>
-              <td className="p-3"><Link to={`/season/${r.s.season}`} className="font-semibold hover:text-ember">S{r.s.season} · {shortName(r.s.name)}</Link>
+              <td className="p-3"><Link to={`/season/${r.s.season}`} className="font-semibold hover:text-ember">S{r.s.season} · {shortName(r.s.name, r.s.season)}</Link>
                 {r.own?.text && <div className="line-clamp-1 text-xs text-stone-500">„{r.own.text}“</div>}</td>
               <td className="p-3">{r.own ? <ScoreBadge score={r.own.score} size="sm" /> : <span className="text-stone-600">–</span>}</td>
               <td className="p-3">{r.avg !== null ? <ScoreBadge score={r.avg} size="sm" /> : <span className="text-stone-600">–</span>}</td>
@@ -180,7 +180,7 @@ function MyRanking({ index }: { index: SeasonIndexEntry[] }) {
           {shownPool.map(s => (
             <button key={s.season} onClick={() => setRanking([...ranking, s.season])} className="flex w-full items-center gap-2 rounded-xl px-2 py-1.5 text-left text-sm hover:bg-white/5">
               <span className="w-8 font-display text-xl text-stone-500">{s.season}</span>
-              <span className="flex-1 truncate">{shortName(s.name)}</span>
+              <span className="flex-1 leading-tight">{shortName(s.name, s.season)}</span>
               <Plus size={15} className="text-ember" />
             </button>
           ))}
@@ -202,7 +202,7 @@ function SortableRow({ s, i, onRemove }: { s: SeasonIndexEntry; i: number; onRem
       <span className={`w-10 text-center font-display text-3xl ${medal(i)}`}>{i + 1}</span>
       <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl font-display text-2xl text-white" style={{ background: `linear-gradient(135deg, ${c1}, ${c2 ?? c1})` }}>{s.season}</div>
       <div className="min-w-0 flex-1">
-        <Link to={`/season/${s.season}`} className="block truncate font-semibold hover:text-ember">{shortName(s.name)}</Link>
+        <Link to={`/season/${s.season}`} className="block font-semibold leading-tight hover:text-ember">{shortName(s.name, s.season)}</Link>
         <div className="text-xs text-stone-500">{s.location} · {s.premiered?.slice(0, 4)}</div>
       </div>
       {seasonRating && <ScoreBadge score={seasonRating.score} size="sm" />}

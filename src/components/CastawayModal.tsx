@@ -71,7 +71,7 @@ export function CastawayModal({ c, season, reveal, onClose }: { c: Castaway; sea
             <div>
               <div className="mb-2 flex items-center gap-1.5 text-xs uppercase tracking-wider text-stone-500"><History size={14} className="text-ember" /> Frühere Teilnahmen</div>
               <div className="flex flex-wrap gap-2">
-                {c.previousSeasons.map(p => <span key={p.season} className="chip bg-white/10 text-stone-200">S{p.season} · {shortName(p.name)}</span>)}
+                {c.previousSeasons.map(p => <span key={p.season} className="chip bg-white/10 text-stone-200">S{p.season} · {shortName(p.name, p.season)}</span>)}
               </div>
             </div>
           )}

@@ -33,8 +33,44 @@ export function useSeason(n: number) {
 
 export const isReunion = (label: string) => /reunion/i.test(label)
 
-export function shortName(name: string) {
-  return name.replace(/^Survivor:\s*/, '')
+/**
+ * Further names a season is known by (official subtitles / later names, per Survivor Wiki).
+ * Keyed by season number.
+ */
+export const SEASON_ALIASES: Record<number, string[]> = {
+  1: ['Pulau Tiga'],
+  2: ['Australia'],
+  9: ['Islands of Fire'],
+  11: ['The Maya Empire'],
+  12: ['Exile Island'],
+  16: ['Fans vs. Favorites'],
+  17: ["Earth's Last Eden"],
+  18: ['The Brazilian Highlands'],
+  26: ['Fans vs. Favorites'],
+  28: ['Brawn vs. Brains vs. Beauty'],
+  29: ['Blood vs. Water'],
+  30: ['White Collar vs. Blue Collar vs. No Collar'],
+  31: ['Second Chance'],
+  32: ['Brains vs. Brawn vs. Beauty'],
+  34: ['Mamanuca Islands'],
+}
+
+const baseName = (name: string) => name.replace(/^Survivor:\s*/, '')
+
+/** All other names of a season (empty if it only has one). */
+export function altNames(season: number, name = '') {
+  const base = baseName(name).toLowerCase()
+  return (SEASON_ALIASES[season] ?? []).filter(a => a.toLowerCase() !== base)
+}
+
+/** Season name without "Survivor:" prefix, plus every alternative name ("Cambodia / Second Chance"). */
+export function shortName(name: string, season: number) {
+  return [baseName(name), ...altNames(season, name)].join(' / ')
+}
+
+/** Main name only (without alternative names). */
+export function mainName(name: string) {
+  return baseName(name)
 }
 
 export function formatDate(d: string | null | undefined) {
